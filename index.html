@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>② 記憶の部屋 — あたまの たいそう</title>
+<meta name="description" content="へやを おぼえて、かわった ところを さがす 頭の体操ゲーム">
+<meta name="theme-color" content="#5b3f6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="記憶の部屋">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/memory.css">
+</head>
+<body>
+<section class="screen wrap" id="scr-ready"></section>
+
+<section class="screen play" id="scr-play" hidden>
+  <div class="hud">
+    <button class="iconbtn" id="quit" aria-label="やめる">やめる</button>
+    <div class="mid">だい <b id="qnum">1</b> もん <small>/ 10</small></div>
+    <div class="scorebox"><b id="score">0</b><span>てん</span></div>
+  </div>
+  <div class="phase" id="phase" aria-live="polite"></div>
+  <div class="timebar" id="qbar"><i id="qtime"></i></div>
+  <div class="board-wrap" id="board-wrap"><div class="board" id="board"></div></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="countdown" id="countdown" hidden></div>
+</section>
+
+<section class="screen wrap" id="scr-result" hidden></section>
+
+<div id="modals"></div>
+
+<script>window.NT_HERE = { repo: 'kioku-no-heya', depth: 0 };</script>
+<script src="js/core.js"></script>
+<script src="js/games.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/memory.js"></script>
+</body>
+</html>
