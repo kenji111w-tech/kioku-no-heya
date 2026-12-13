@@ -157,6 +157,8 @@
   var G = NT.shell({
     id: GAME, no: '②', title: '記憶の部屋', unit: '点',
     catch: 'へやを おぼえて、かわった ところを タップ！',
+    kyuTut: 'よーく おぼえてね。かわった ところを タップだよ',
+    kyuResult: 'おつかれさま！ きおく力、いい ちょうし',
     hero: '<div class="board hero-board" aria-hidden="true">' + boardHTML(genRoom(NT.rng(7), 7), { disabled: true }) + '</div>',
     modes: [
       { id: 'normal', label: 'ふつう', sub: '変化は 1か所・全10問' },
