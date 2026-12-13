@@ -56,3 +56,12 @@
   .phase .ph { font-size: 22px; }
   .msg { min-height: 48px; font-size: 18px; }
 }
+
+/* --- KYUPPO UI（bright）に合わせた 記憶の部屋 だけの調整（見た目のみ） --- */
+:root[data-kyu-theme] .board { border-radius: var(--kyu-r-lg); }
+@media (max-height: 700px) {
+  :root[data-kyu-theme] .hero-board { width: 150px; }
+}
+@media (max-height: 600px) {
+  :root[data-kyu-theme] .hero-board { display: none; }
+}
