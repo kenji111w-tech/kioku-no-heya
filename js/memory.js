@@ -351,6 +351,7 @@
       modeTag: G.modeLabel(my.mode) + ' Lv.' + my.level,
       stats: [[my.correct + '<small>/10</small>', '正解', 'res-correct'], [(avg / 1000).toFixed(1) + '<small>秒</small>', '平均 回答時間', 'res-avg'], [my.maxItems + '<small>こ</small>', 'さいごの 物の数']],
       shareLines: ['🎯 ' + NT.bar(acc, 10) + ' ' + my.correct + '/10'],
+      cardLines: ['正解 ' + my.correct + '/10', '平均 回答時間 ' + (avg / 1000).toFixed(1) + '秒', 'さいごの 物の数 ' + my.maxItems + 'こ'],
       chDetail: { acc: rec.acc }
     });
   }
@@ -389,6 +390,7 @@
 
   // テスト・確認用（遊びには影響しない）
   window.__memory = {
+    G: G,
     genRoom: function (seed, n) { return genRoom(NT.rng(seed), n); },
     genChange: function (seed, room, k) { return genChange(NT.rng(seed), room, k); },
     sig: sig,
