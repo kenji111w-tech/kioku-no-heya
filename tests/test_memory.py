@@ -264,13 +264,31 @@ def test_settings_pwa(browser, base):
     ctx.close()
 
 
+def test_stale_timeout(browser, base):
+    print("[8] 前の問題の 時間ぎれが 次の問題で 発火しない")
+    ctx, pg = new_page(browser, base)
+    pg.goto(base + R)
+    pg.wait_for_selector("#tut-actions:not([hidden])", timeout=12000)
+    pg.click("#tut-start")
+    wait_phase(pg, "ask", timeout=15000)
+    t0 = time.time()
+    answer(pg, True)
+    wait_phase(pg, "ask", timeout=15000)
+    i2 = q(pg)["i"]
+    rest = 11.0 - (time.time() - t0)
+    if rest > 0:
+        pg.wait_for_timeout(int(rest * 1000))
+    check("1問目から10秒すぎても 2問目は 時間ぎれに ならない", pg.evaluate("__memory.phase()") == "ask" and q(pg)["i"] == i2 and "時間ぎれ" not in pg.inner_text("#msg"))
+    ctx.close()
+
+
 def main():
     srv, base = start_server()
     t0 = time.time()
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for fn in (test_first_play, test_hard_and_levels, test_generation, test_challenge, test_broken_storage, test_widths, test_settings_pwa):
+        for fn in (test_first_play, test_hard_and_levels, test_generation, test_challenge, test_broken_storage, test_widths, test_settings_pwa, test_stale_timeout):
             if only and not any(o in fn.__name__ for o in only):
                 continue
             try:

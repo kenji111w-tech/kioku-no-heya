@@ -214,7 +214,7 @@
         S.askAt = performance.now();
         $('#phase').innerHTML = '<span class="ph ask">どこが かわった？</span>' + (k > 1 ? '<span class="ph-sub">2か所 さがそう</span>' : '');
         timebar(ANSWER_MS, 'ask');
-        later(ANSWER_MS, function () { if (S.phase === 'ask') judge(false, null, true); });
+        var qi = S.i; later(ANSWER_MS, function () { if (S.phase === 'ask' && S.i === qi) judge(false, null, true); }); // 前の問題の「時間ぎれ」が 次の問題で 発火しないように
       });
     });
   }
